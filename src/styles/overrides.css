@@ -1,0 +1,64 @@
+/* Additions to the original stylesheet (main.css). */
+
+/* Contact form */
+.form-status {
+  margin: 32px 0;
+}
+.form-status:empty {
+  display: none;
+}
+.form-control {
+  color: #545454;
+}
+.honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Keep the map (and Leaflet's own layers) underneath the banner text, and let drags reach it. */
+body.contact #map {
+  z-index: 0;
+}
+body.contact .header-img > .container {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Open the drop-down menus for keyboard and touch users as well as on hover. */
+@media (min-width: 992px) {
+  .nav li:focus-within > ul {
+    display: block;
+  }
+}
+
+/* Tighten the menu so it fits beside the logo instead of wrapping below it. */
+@media (min-width: 992px) and (max-width: 1443px) {
+  .navbar {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .navbar .nav > li > a {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .navbar .nav > li > a {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}
+
+body.not-found .content,
+body.privacy .content {
+  padding: 70px 0;
+}
+body.not-found h1,
+body.privacy h1 {
+  margin-bottom: 29px;
+}
