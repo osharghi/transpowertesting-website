@@ -39,8 +39,8 @@ export default function Contact() {
               <p>
                 We’re looking for hardworking and collaborative engineers to join our team. Whether
                 you’re new to the industry or a veteran, specialist or generalist, we want to hear
-                from you. <a href="mailto:hello@transpowertesting.com">Send us an email</a> with
-                your resume and let us know where you’d be interested in working.
+                from you. <a href="mailto:hi@transpowertesting.com">Send us an email</a> with your
+                resume and let us know where you’d be interested in working.
               </p>
             </div>
           </div>
@@ -57,7 +57,7 @@ export default function Contact() {
               Irvine, CA 92618
             </p>
             <p>
-              <a href="mailto:hello@transpowertesting.com">hello@transpowertesting.com</a>
+              <a href="mailto:hi@transpowertesting.com">hi@transpowertesting.com</a>
               <br />
               <a href="tel:+18008314959">800-831-4959</a>
             </p>

@@ -1,6 +1,6 @@
 // Business details used across the site.
 export const SITE_URL = 'https://transpowertesting.com';
-export const EMAIL = 'hello@transpowertesting.com';
+export const EMAIL = 'hi@transpowertesting.com';
 export const PHONE = '800-831-4959';
 export const PHONE_HREF = 'tel:+18008314959';
 
