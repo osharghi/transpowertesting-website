@@ -3,6 +3,85 @@ import CallToAction from '../components/CallToAction.jsx';
 import Hero from '../components/Hero.jsx';
 import { articlePath, articles, formatDate } from '../articles.js';
 
+// Outside links. Checked December 2026.
+const furtherReading = [
+  {
+    topic: 'UPS basics',
+    links: [
+      {
+        title: 'The Different Types of UPS Systems',
+        source: 'Schneider Electric',
+        url: 'https://www.se.com/us/en/download/document/SPD_SADE-5TNM3Y_EN/',
+      },
+      {
+        title: 'Purchasing Energy-Efficient Uninterruptible Power Supplies',
+        source: 'U.S. Department of Energy',
+        url: 'https://www.energy.gov/cmei/femp/purchasing-energy-efficient-uninterruptible-power-supplies',
+      },
+    ],
+  },
+  {
+    topic: 'UPS maintenance',
+    links: [
+      {
+        title: 'A Checklist for Testing and Maintaining UPS Systems',
+        source: 'FacilitiesNet',
+        url: 'https://www.facilitiesnet.com/powercommunication/article/A-Checklist-for-Testing-Maintaining-Uninterruptible-Power-Supplies--11987',
+      },
+      {
+        title: 'Maintenance for UPS and Generators',
+        source: 'FacilitiesNet',
+        url: 'https://www.facilitiesnet.com/powercommunication/article/Maintenance-for-UPS-and-Generators--18671',
+      },
+      {
+        title: 'How to Maintain and Test UPS Systems',
+        source: 'EC&M',
+        url: 'https://www.ecmweb.com/content/article/20888675/how-to-maintain-and-test-ups-systems',
+      },
+      {
+        title: 'Preventive Maintenance Strategy for Data Centers, PDF',
+        source: 'Schneider Electric',
+        url: 'https://download.se.com/files?p_Doc_Ref=SPD_DBOY-73VLPT_EN&p_File_Name=DBOY-73VLPT_R1_EN.pdf&p_enDocType=White+Paper',
+      },
+    ],
+  },
+  {
+    topic: 'UPS batteries',
+    links: [
+      {
+        title: 'What Is the Expected Life of My APC UPS Battery?',
+        source: 'Schneider Electric',
+        url: 'https://www.se.com/us/en/faqs/FA158934/',
+      },
+      {
+        title: 'UPS Battery Maintenance 101',
+        source: 'EC&M',
+        url: 'https://www.ecmweb.com/maintenance-repair-operations/article/20899901/ups-battery-maintenance-101',
+      },
+      {
+        title: 'UPS Maintenance Strategies: Battery Tasks by Month and Year',
+        source: 'FacilitiesNet',
+        url: 'https://www.facilitiesnet.com/powercommunication/article/UPS-Maintenance-Strategies--13559',
+      },
+    ],
+  },
+  {
+    topic: 'Backup generators',
+    links: [
+      {
+        title: 'Generator Testing and Maintenance for Health Care Facilities',
+        source: 'Health Facilities Management',
+        url: 'https://www.hfmmagazine.com/articles/4461-complying-with-inspection-testing-and-maintenance-for-electrical-systems',
+      },
+      {
+        title: 'Emergency Generator Permits and Limits',
+        source: 'South Coast AQMD',
+        url: 'https://www.aqmd.gov/home/permits/emergency-generators',
+      },
+    ],
+  },
+];
+
 export default function Resources() {
   return (
     <>
@@ -52,71 +131,21 @@ export default function Resources() {
                 </li>
               </ul>
               <p>
-                Further information regarding UPS and battery maintenance can be found in the links
-                below:
+                These guides from manufacturers, trade magazines and government agencies cover UPS
+                systems, batteries and generators:
               </p>
-              <ul>
-                <li>
-                  <a href="http://www.eaton.com/ecm/groups/public/@pub/@eaton/@corp/documents/content/pct_1548681.pdf">
-                    EATON UPS Basics
-                  </a>
-                </li>
-                <li>
-                  <a href="http://www.apcmedia.com/salestools/VAVR-9MNSWC/VAVR-9MNSWC_R0_EN.pdf?sdirect=true">
-                    Schneider Electric Single Phase UPS Management
-                  </a>
-                </li>
-                <li>
-                  <a href="http://www.datacenterjournal.com/tips-ups-maintenance/">
-                    7 Tips For UPS Maintenance
-                  </a>
-                </li>
-                <li>
-                  <a href="http://electrical-engineering-portal.com/maintenance-for-ups-systems">
-                    Maintenance For UPS Systems
-                  </a>
-                </li>
-                <li>
-                  <a href="http://www.qpsolutions.net/2015/06/5-ways-ups-preventative-maintenance-extends-your-equipments-life/">
-                    5 Ways UPS Preventive Maintenance Extends Your Equipment’s Life
-                  </a>
-                </li>
-                <li>
-                  <a href="http://static.schneider-electric.us/docs/Electrical%20Distribution/Services/1910DB1303.pdf">
-                    Schneider Electric: Scopes Of Work For Electrical Maintenance
-                  </a>
-                </li>
-                <li>
-                  <a href="http://ecmweb.com/ops-amp-maintenance/ups-battery-maintenance-101">
-                    UPS Battery Maintenance 101
-                  </a>
-                </li>
-                <li>
-                  <a href="http://ecmweb.com/content/how-maintain-and-test-ups-systems">
-                    How To Maintain And Test UPS Systems
-                  </a>
-                </li>
-                <li>
-                  <a href="http://energy.gov/sites/prod/files/2016/05/f31/Battery%20Chargers%20TP%20Final%20Rule.pdf">
-                    Department Of Energy: Test Procedure For Battery Chargers
-                  </a>
-                </li>
-                <li>
-                  <a href="http://energy.gov/sites/prod/files/2016/04/f31/Uninterruptible%20Power%20Supply%20Test%20Procedure%20NOPR_0.pdf">
-                    Department Of Energy: Test Procedure For Uninterruptible Power Supplies
-                  </a>
-                </li>
-                <li>
-                  <a href="http://www.apc.com/us/en/faqs/FA158934/">
-                    APC: What Is The Expected Life Of My APC UPS Battery
-                  </a>
-                </li>
-                <li>
-                  <a href="http://tldp.org/HOWTO/UPS-HOWTO/maintaining.html">
-                    UPS: How To Maintain
-                  </a>
-                </li>
-              </ul>
+              {furtherReading.map((group) => (
+                <section key={group.topic}>
+                  <h3>{group.topic}</h3>
+                  <ul>
+                    {group.links.map((link) => (
+                      <li key={link.url}>
+                        <a href={link.url}>{link.title}</a> ({link.source})
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
             </div>
           </div>
         </div>
