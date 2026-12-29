@@ -35,6 +35,27 @@ fieldNote: Optional. A comment from our engineers, shown in a box at the top.
 ---
 ```
 
+## Weekly article drafts
+
+Every Monday, `.github/workflows/draft-article.yml` has Claude research and write one article, then
+opens a pull request with the article and a list of facts to check. Merging it publishes the
+article; closing it discards the draft. No new draft is written while one is still open.
+
+- Change the topics or the style in `automation/instructions.md`.
+- Run it at any time from **Actions → Draft weekly article → Run workflow**.
+- Each run's estimated cost is in its log, under the `node scripts/draft-article.js` step.
+
+It needs:
+
+- a repository secret named `ANTHROPIC_API_KEY` (**Settings → Secrets and variables → Actions →
+  Secrets**), with a key from the [Claude Console](https://platform.claude.com). Without it the job
+  does nothing.
+- **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** turned
+  on.
+
+GitHub turns off scheduled jobs after 60 days without activity in the repository. If that happens,
+turn the workflow back on from the **Actions** tab.
+
 ## Publishing
 
 Every push to `main` builds and publishes the site (`.github/workflows/deploy.yml`). In the

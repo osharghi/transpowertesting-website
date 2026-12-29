@@ -1,0 +1,98 @@
+name: Draft weekly article
+
+on:
+  schedule:
+    - cron: '17 14 * * 1' # Mondays, 6:17 am Pacific (7:17 am in summer)
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: draft-article
+  cancel-in-progress: false
+
+jobs:
+  # Reads the web and holds the API key, but can't change the repository.
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      slug: ${{ steps.draft.outputs.slug }}
+    steps:
+      - id: check
+        name: Check that a draft is needed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" != "true" ]; then
+            echo "::notice::Add the ANTHROPIC_API_KEY secret to start weekly drafts."
+            exit 0
+          fi
+          waiting=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '[.[] | select(.head.ref | startswith("article/"))] | length')
+          if [ "$waiting" != "0" ]; then
+            echo "::notice::An earlier draft is still waiting for review, so no new one was written."
+            exit 0
+          fi
+          echo "needed=true" >> "$GITHUB_OUTPUT"
+      - if: steps.check.outputs.needed
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - if: steps.check.outputs.needed
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - if: steps.check.outputs.needed
+        run: npm ci
+      - if: steps.check.outputs.needed
+        id: draft
+        run: node scripts/draft-article.js
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - if: steps.draft.outputs.slug
+        name: Check that the site builds with the new article
+        run: npm run build
+      - if: steps.draft.outputs.slug
+        uses: actions/upload-artifact@v7
+        with:
+          name: draft
+          path: |
+            content/articles/${{ steps.draft.outputs.slug }}.md
+            draft-notes.md
+
+  # Opens the pull request. Has no API key and runs nothing from the draft.
+  review:
+    needs: draft
+    if: needs.draft.outputs.slug
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SLUG: ${{ needs.draft.outputs.slug }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: draft
+          path: ${{ runner.temp }}/draft
+      - name: Open a pull request
+        run: |
+          file="content/articles/$SLUG.md"
+          cp "$RUNNER_TEMP/draft/$file" "$file"
+          title=$(sed -n 's/^title: //p' "$file" | head -n 1)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "article/$SLUG"
+          git add "$file"
+          git commit -m "Add article: $title"
+          git push origin "article/$SLUG"
+          gh pr create --head "article/$SLUG" --title "Article to review: $title" \
+            --body-file "$RUNNER_TEMP/draft/draft-notes.md" --assignee "$GITHUB_REPOSITORY_OWNER"
