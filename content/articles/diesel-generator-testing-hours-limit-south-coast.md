@@ -22,26 +22,26 @@ These are the rule's general limits for maintenance and testing:
 
 "Soot" here means diesel particulate matter, measured in grams per unit of engine work. Your service provider can help you find the figure in the engine's paperwork.
 
-There are exceptions. Older engines at health facilities can get 10 more hours, for example, and different limits apply to some older engines on or very near school grounds. If your permit and this table disagree, ask South Coast AQMD before you rely on the higher number.
+There are exceptions. Health facilities can get up to 10 more hours for older engines in the 20-hour group, for example, and different limits apply to some older engines on or very near school grounds. If your permit and this table disagree, ask South Coast AQMD before you rely on the higher number.
 
 Elsewhere in California, ask your own air district what applies.
 
 ## Plan the hours before you spend them
 
-NFPA 110 is the national standard for emergency and standby power systems. One [California generator company's guide to the 2025 edition](https://onpointgen.com/resources/nfpa-110-load-bank-testing-requirements/) describes three load tests for diesel units. Here is what they could use in a year, allowing five minutes of cool-down after each monthly run:
+NFPA 110 is the national standard for emergency and standby power systems. Published guides to it describe a [30-minute run every month](https://www.firemarshal.ks.gov/DocumentCenter/View/350/Fire-Fact-082---Generator-Testing-PDF), plus [a yearly load bank test and a four-hour test every third year](https://www.hfmmagazine.com/articles/4461-complying-with-inspection-testing-and-maintenance-for-electrical-systems) in some cases. Here is what those could use in a year, allowing five minutes of cool-down after each monthly run:
 
 | Test | Approximate hours |
 |---|---|
 | Monthly 30-minute run, 12 times | 7 |
 | Yearly load bank test, if monthly runs are too lightly loaded | 1.5 |
-| Long run every 36 months, for life-safety (Level 1) systems | Up to 4 |
+| Four-hour test every 36 months, for hospitals and other sites that need it | 4 |
 | **Total if all fall in one year** | **About 12.5** |
 
 A load bank is portable equipment that puts an artificial load on the generator when the building cannot supply enough.
 
 By our arithmetic, that plan fits inside even a 20-hour limit. A 30-minute run every week does not: it adds up to 26 hours before any repairs or special tests. If your controller starts the engine weekly, check how long it runs.
 
-Not every building has to follow NFPA 110. Ask your fire authority, insurer or accrediting body which tests apply to you.
+Not every building has to follow NFPA 110, and test lengths differ between editions. One older guide lists a two-hour load bank test, for example. Ask your fire authority, insurer or accrediting body which tests apply to you.
 
 ## Watch for hours you did not expect to count
 
@@ -77,7 +77,7 @@ The rule calls for an hour meter that cannot be reset and a monthly log. Record 
 4. Ask your [generator maintenance](/diesel-generator-maintenance) provider what load the engine reaches in monthly runs, and whether you need a load bank test.
 5. If you may go over a limit, contact South Coast AQMD beforehand. Exceeding the 200-hour limit can bring a violation notice and a fine.
 
-One thing to watch: a [March 2026 South Coast AQMD forecast](https://www.aqmd.gov/docs/default-source/agendas/governing-board/2026/2026-mar6-013.pdf?sfvrsn=1158697e_2) listed a proposed Rule 1470.1 aimed at replacing older emergency diesel engines, with no date set. It was a proposal, not a requirement. Ask about its status before you invest heavily in an older unit.
+One thing to watch: South Coast AQMD is working on new rules. [Proposed Rule 1110.4](https://www.aqmd.gov/home/rules-compliance/rules/scaqmd-rule-book/proposed-rules/rule-1110-4) would cut emissions from emergency generators, and the district held a working group meeting on it in June 2026. A [March 2026 forecast](https://www.aqmd.gov/docs/default-source/agendas/governing-board/2026/2026-mar6-013.pdf?sfvrsn=1158697e_2) also listed a proposed Rule 1470.1 aimed at replacing older emergency diesel engines, with no date set. These are proposals, not requirements. Ask about their status before you invest heavily in an older unit.
 
 This is general information. Confirm your own limits with your air district and a qualified engineer.
 
@@ -86,4 +86,6 @@ This is general information. Confirm your own limits with your air district and 
 - [Rule 1470: Requirements for Stationary Diesel-Fueled Internal Combustion and Other Compression Ignition Engines](https://www.aqmd.gov/docs/default-source/rule-book/reg-xiv/rule-1470.pdf) (South Coast AQMD)
 - [Emergency Generators](https://www.aqmd.gov/home/permits/emergency-generators) (South Coast AQMD)
 - [Rule and Control Measure Forecast, March 6, 2026](https://www.aqmd.gov/docs/default-source/agendas/governing-board/2026/2026-mar6-013.pdf?sfvrsn=1158697e_2) (South Coast AQMD)
-- [NFPA 110 Load Bank Testing Requirements Explained](https://onpointgen.com/resources/nfpa-110-load-bank-testing-requirements/) (OnPoint Generators)
+- [Proposed Rule 1110.4: Emissions from Emergency Generators](https://www.aqmd.gov/home/rules-compliance/rules/scaqmd-rule-book/proposed-rules/rule-1110-4) (South Coast AQMD)
+- [Fire Fact 082: Generator Testing and Maintenance](https://www.firemarshal.ks.gov/DocumentCenter/View/350/Fire-Fact-082---Generator-Testing-PDF) (Kansas Office of the State Fire Marshal)
+- [Complying with inspection, testing and maintenance for electrical systems](https://www.hfmmagazine.com/articles/4461-complying-with-inspection-testing-and-maintenance-for-electrical-systems) (Health Facilities Management, American Hospital Association)
