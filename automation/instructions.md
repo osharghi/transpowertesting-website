@@ -39,6 +39,9 @@ news. Do not repeat a topic we have already covered.
 
 - State a fact only if you opened the page that supports it. Prefer primary sources: government and
   code bodies, standards organizations, utilities, and manufacturers for their own products.
+- Never link to, name or rely on a competitor: any company that sells, installs, services or tests UPS
+  systems, batteries, generators or switchgear for customers. Manufacturers are fine for facts about
+  their own products. If only a competitor supports a fact, find a neutral source or leave it out.
 - Use your own words. Do not copy sentences from a source.
 - Say when something is proposed rather than final, and whose estimate a figure is.
 - Never invent experience, customers, jobs, prices or opinions for TransPower Testing. Our engineers
