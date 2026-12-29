@@ -35,7 +35,10 @@ export default function Navbar() {
   const current = pathname.replace(/(.)\/$/, '$1');
 
   const classes = (item) => {
-    const active = item.to === current || item.items?.some((child) => child.to === current);
+    const active =
+      item.to === current ||
+      (item.label === 'Resources' && current.startsWith('/resources/')) ||
+      item.items?.some((child) => child.to === current);
     return [item.className, active && 'active'].filter(Boolean).join(' ') || undefined;
   };
 

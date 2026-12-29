@@ -33,7 +33,7 @@ body.contact .header-img > .container {
 }
 
 /* Tighten the menu so it fits beside the logo instead of wrapping below it. */
-@media (min-width: 992px) and (max-width: 1443px) {
+@media (min-width: 992px) and (max-width: 1499px) {
   .navbar {
     font-size: 14px;
     letter-spacing: 1px;
@@ -55,10 +55,58 @@ body.contact .header-img > .container {
 }
 
 body.not-found .content,
+body.article .content,
 body.privacy .content {
   padding: 70px 0;
 }
 body.not-found h1,
+body.article h1,
 body.privacy h1 {
   margin-bottom: 29px;
+}
+
+/* Articles */
+.article-list {
+  margin-bottom: 96px;
+}
+.read-more {
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.article-date {
+  color: #6b6b6b;
+}
+body.article h1 {
+  font-size: 40px;
+  text-align: left;
+}
+.article-body h2 {
+  margin-top: 48px;
+  font-size: 28px;
+}
+.article-body table {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+}
+.article-body th,
+.article-body td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  vertical-align: top;
+}
+.article-body a {
+  overflow-wrap: anywhere;
+}
+.field-note {
+  margin: 32px 0;
+  padding: 20px 24px;
+  border-left: 4px solid #1b75bb;
+  background: #f4f7fa;
+}
+@media (max-width: 767px) {
+  body.article h1 {
+    font-size: 30px;
+  }
 }

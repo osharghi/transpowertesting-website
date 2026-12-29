@@ -13,8 +13,10 @@ import Resources from './pages/Resources.jsx';
 import MaintenanceOfUps from './pages/MaintenanceOfUps.jsx';
 import MaintenanceOfBatteries from './pages/MaintenanceOfBatteries.jsx';
 import Contact from './pages/Contact.jsx';
+import Article from './pages/Article.jsx';
 import Privacy from './pages/Privacy.jsx';
 import NotFound from './pages/NotFound.jsx';
+import { articlePath, articles } from './articles.js';
 
 // `bodyClass` selects the page's header photo and layout in styles/main.css.
 export const routes = [
@@ -138,6 +140,14 @@ export const routes = [
     description:
       "TransPower Testing Inc. will do its best to help you out if you're looking for a service we didn't mention.",
   },
+  ...articles.map((article) => ({
+    path: articlePath(article),
+    Component: () => <Article article={article} />,
+    bodyClass: 'article',
+    title: `${article.title} | TransPower Testing Inc.`,
+    description: article.description,
+    article,
+  })),
   {
     path: '/privacy-policy',
     Component: Privacy,
@@ -157,6 +167,8 @@ export const notFound = {
 // Addresses used by the previous website. The build writes a redirect page for each of them so
 // bookmarks and search results keep working.
 export const redirects = {
+  // Articles live in this folder, so give it a landing page too.
+  '/resources/index.html': '/resources-ups-and-battery-maintenance',
   '/power-engineering-firm.php': '/power-engineering-firm',
   '/ups-maintenance.php': '/ups-maintenance',
   '/ups-battery-services.php': '/ups-battery-services',

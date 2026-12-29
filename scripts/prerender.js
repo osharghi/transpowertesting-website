@@ -17,6 +17,28 @@ async function write(file, content) {
   await writeFile(target, content);
 }
 
+// Tells search engines and social sites that the page is an article.
+function articleTags({ path, article }) {
+  const organization = { '@type': 'Organization', name: 'TransPower Testing Inc.', url: SITE_URL };
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    mainEntityOfPage: SITE_URL + path,
+    author: organization,
+    publisher: organization,
+  };
+  return [
+    '<meta property="og:type" content="article" />',
+    `<meta property="og:title" content="${escape(article.title)}" />`,
+    `<meta property="og:description" content="${escape(article.description)}" />`,
+    `<meta property="og:url" content="${SITE_URL}${path}" />`,
+    `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
+  ];
+}
+
 function pageHtml(page, path) {
   const head = [
     `<title>${escape(page.title)}</title>`,
@@ -24,6 +46,7 @@ function pageHtml(page, path) {
     page.path
       ? `<link rel="canonical" href="${SITE_URL}${page.path}" />`
       : '<meta name="robots" content="noindex" />',
+    ...(page.article ? articleTags(page) : []),
   ].join('\n    ');
   const replacements = {
     '<!--head-->': head,
@@ -62,7 +85,12 @@ for (const [from, to] of Object.entries(redirects)) {
   );
 }
 
-const urls = routes.map(({ path }) => `  <url><loc>${SITE_URL}${path}</loc></url>`).join('\n');
+const urls = routes
+  .map(({ path, article }) => {
+    const lastmod = article ? `<lastmod>${article.date}</lastmod>` : '';
+    return `  <url><loc>${SITE_URL}${path}</loc>${lastmod}</url>`;
+  })
+  .join('\n');
 await write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>

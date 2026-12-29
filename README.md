@@ -21,6 +21,20 @@ npm run build    # production build in dist/
 
 The build writes a finished HTML file for every page, so search engines see the full content.
 
+## Articles
+
+Each file in `content/articles/` is an article, listed on the Resources page. The file name is its
+address (`my-article.md` → `/resources/my-article`). An article starts with a block like this, followed by the text in Markdown:
+
+```
+---
+title: The headline
+description: One or two sentences for search results and the Resources page.
+date: 2026-12-31
+fieldNote: Optional. A comment from our engineers, shown in a box at the top.
+---
+```
+
 ## Publishing
 
 Every push to `main` builds and publishes the site (`.github/workflows/deploy.yml`). In the

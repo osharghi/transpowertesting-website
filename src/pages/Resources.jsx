@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import CallToAction from '../components/CallToAction.jsx';
 import Hero from '../components/Hero.jsx';
+import { articlePath, articles, formatDate } from '../articles.js';
 
 export default function Resources() {
   return (
@@ -16,6 +17,27 @@ export default function Resources() {
         <div className="container">
           <div className="row">
             <div className="col-md-10 col-md-offset-1">
+              {articles.length > 0 && (
+                <section className="article-list">
+                  <h2 className="center underline">Latest articles</h2>
+                  {articles.map((article) => (
+                    <article key={article.slug}>
+                      <h3>
+                        <Link to={articlePath(article)}>{article.title}</Link>
+                      </h3>
+                      <p className="article-date">
+                        <time dateTime={article.date}>{formatDate(article.date)}</time>
+                      </p>
+                      <p>
+                        {article.description}{' '}
+                        <Link to={articlePath(article)} className="read-more">
+                          Read more…<span className="sr-only"> about {article.title}</span>
+                        </Link>
+                      </p>
+                    </article>
+                  ))}
+                </section>
+              )}
               <h2 className="center underline">Want to learn more?</h2>
               <p>
                 We compiled our thoughts on UPS and battery maintenance to give you a better idea of
